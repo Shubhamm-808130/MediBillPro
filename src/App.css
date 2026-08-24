@@ -1,0 +1,24 @@
+/* App specific styling */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+  height: 100vh;
+  position: relative;
+  z-index: 11;
+}
+
+@media (max-width: 992px) {
+  .app-container {
+    flex-direction: column;
+  }
+  .main-content {
+    height: auto;
+    padding: 20px;
+  }
+}

@@ -1,0 +1,554 @@
+.billing-view {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.view-title-bar h1 {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-indigo) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.view-title-bar .subtitle {
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.billing-layout {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 992px) {
+  .billing-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Builder Section Left */
+.builder-section {
+  padding: 24px;
+  min-height: 500px;
+  display: flex;
+  flex-direction: column;
+}
+
+.builder-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.builder-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.builder-body {
+  flex: 1;
+}
+
+.empty-cart-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 350px;
+  color: var(--text-muted);
+}
+
+.empty-cart-state p {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.empty-cart-state span {
+  font-size: 13px;
+  max-width: 400px;
+}
+
+/* Billing Table */
+.billing-table {
+  width: 100%;
+}
+
+.cart-row:hover {
+  background: rgba(255,255,255,0.01) !important;
+}
+
+.cart-row td {
+  padding: 12px 16px;
+}
+
+/* Configuration Cards Right */
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.config-card {
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.config-card:focus-within {
+  z-index: 10 !important;
+}
+
+.panel-header-flex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.flex-gap {
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-family: var(--font-heading);
+}
+
+.panel-header-flex .section-title {
+  margin-bottom: 0;
+}
+
+/* Search Wrapper & Dropdowns */
+.input-search-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.search-input-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+}
+
+.pad-search {
+  padding-left: 40px !important;
+}
+
+.autocomplete-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  margin-top: 6px;
+  z-index: 1000 !important;
+  max-height: 250px;
+  overflow-y: auto;
+  background: var(--bg-secondary) !important;
+  border-color: rgba(99, 102, 241, 0.3) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border-radius: var(--radius-md) !important;
+}
+
+.dropdown-no-results {
+  padding: 14px;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item:hover {
+  background: rgba(255,255,255,0.03);
+}
+
+.patient-dropdown-info, .item-dropdown-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.patient-dropdown-info strong, .item-dropdown-info strong {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.patient-dropdown-info span, .item-dropdown-info span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.selected-patient-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-top: 14px;
+}
+
+.patient-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-family: var(--font-heading);
+  color: #818cf8;
+}
+
+.patient-summary h4 {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.patient-summary p {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Batch Panel */
+.batch-selection-panel {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-top: 14px;
+}
+
+.selected-item-info h4 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.selected-item-info p {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.qty-adder-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.btn-add-cart {
+  padding: 10px 16px;
+  font-size: 13px;
+  height: 41px;
+}
+
+/* Pricing Card Summary */
+.pricing-card {
+  background: var(--bg-secondary);
+  border-color: rgba(99, 102, 241, 0.25);
+}
+
+.pricing-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pricing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.pricing-row.flex-align-center {
+  gap: 10px;
+}
+
+.inline-number-input {
+  width: 70px;
+  padding: 6px 10px;
+  text-align: right;
+}
+
+.pricing-divider {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  margin: 6px 0;
+}
+
+.pricing-row.grand-total {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+}
+
+.payment-options {
+  margin-top: 20px;
+}
+
+.payment-modes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.payment-mode-btn {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px 0;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.payment-mode-btn:hover {
+  background: rgba(255,255,255,0.04);
+  color: var(--text-primary);
+}
+
+.payment-mode-btn.active {
+  background: rgba(99, 102, 241, 0.12);
+  border-color: var(--accent-indigo);
+  color: #818cf8;
+  box-shadow: 0 0 10px rgba(99,102,241,0.1);
+}
+
+.checkout-btn {
+  width: 100%;
+  margin-top: 24px;
+  height: 46px;
+}
+
+/* Modals & Forms */
+.patient-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Receipt styles */
+.receipt-success-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 20px;
+}
+
+.success-icon {
+  color: var(--accent-emerald);
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.3));
+}
+
+.receipt-success-banner h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.receipt-success-banner p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.receipt-print-area {
+  background: #ffffff;
+  color: #1e293b;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.receipt-print-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.pharmacy-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pharmacy-brand h2 {
+  font-size: 16px;
+  color: #0f172a;
+}
+
+.receipt-meta {
+  text-align: right;
+  color: #64748b;
+  font-size: 11px;
+}
+
+.receipt-hr {
+  border: 0;
+  border-top: 1px dashed #cbd5e1;
+  margin: 14px 0;
+}
+
+.receipt-patient-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+  color: #475569;
+}
+
+.brand-compliance-sub {
+  display: block;
+  font-size: 10px;
+  color: #64748b;
+  margin-top: 2px;
+  font-weight: normal;
+}
+
+.hsn-code {
+  font-family: var(--font-heading);
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.autocomplete-active {
+  background: rgba(99, 102, 241, 0.15) !important;
+  border-left: 3px solid var(--accent-indigo);
+}
+
+.keyboard-shortcuts-helper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.02);
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  color: var(--text-secondary);
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.keyboard-shortcuts-helper span {
+  font-weight: 600;
+  font-family: var(--font-heading);
+  color: var(--text-primary);
+}
+
+.keyboard-shortcuts-helper kbd {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 2px 6px;
+  font-size: 10px;
+  font-family: var(--font-heading);
+  color: var(--accent-indigo);
+  box-shadow: var(--shadow-sm);
+}
+
+.receipt-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+}
+
+.receipt-items-table th {
+  border-bottom: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  color: #475569;
+  text-align: left;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.receipt-items-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #1e293b;
+  font-size: 12px;
+}
+
+.text-right {
+  text-align: right !important;
+}
+
+.receipt-summary-totals {
+  width: 200px;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.receipt-summary-row {
+  display: flex;
+  justify-content: space-between;
+  color: #475569;
+}
+
+.receipt-summary-row.receipt-grand-total {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.receipt-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  justify-content: flex-end;
+}
+
+
